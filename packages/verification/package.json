@@ -1,0 +1,12 @@
+{
+  "name": "@the-law/verification",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "3.2.4" }
+}
