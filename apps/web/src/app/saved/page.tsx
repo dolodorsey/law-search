@@ -1,0 +1,2 @@
+import { EmptyState } from "@/components/empty-state";
+export default function SavedPage() { return <main className="shell section"><header className="pageHero"><span className="eyebrow">Personal monitoring</span><h1>Saved</h1><p>Saved locations, laws, watchlists, alerts, exports, and notification settings are private to your account.</p></header><EmptyState title="Sign-in workflow is not connected yet" body="The database ownership policies are implemented. Authentication UI will be enabled after the dedicated project and allowed redirect URLs exist." /></main>; }

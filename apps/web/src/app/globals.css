@@ -1,0 +1,103 @@
+:root {
+  --ink: #101722;
+  --muted: #5d6878;
+  --paper: #f3f1eb;
+  --surface: #fcfbf7;
+  --line: #d9d6ce;
+  --navy: #102c46;
+  --blue: #255f85;
+  --cyan: #8ec9d6;
+  --gold: #c89542;
+  --green: #256a56;
+  --red: #9d3d35;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+.shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.siteHeader { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgb(16 23 34 / 10%); background: rgb(243 241 235 / 90%); backdrop-filter: blur(18px); }
+.headerInner { width: min(1240px, calc(100% - 32px)); min-height: 72px; margin: auto; display: flex; align-items: center; gap: 38px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 760; letter-spacing: .13em; font-size: .85rem; }
+.brandMark { display: grid; place-items: center; width: 34px; aspect-ratio: 1; border: 1px solid var(--ink); border-radius: 50%; font: 650 .7rem var(--font-geist-mono); letter-spacing: -.05em; }
+.headerInner nav { display: flex; gap: 28px; margin-left: auto; color: var(--muted); font-size: .9rem; }
+.headerInner nav a:hover { color: var(--ink); }
+.headerSearch, .button { border-radius: 999px; padding: 11px 18px; background: var(--ink); color: white; font-weight: 650; font-size: .88rem; }
+.hero { min-height: 620px; padding: 92px 0 76px; display: grid; grid-template-columns: 1.22fr .78fr; gap: 80px; align-items: center; }
+.eyebrow { display: inline-block; color: var(--blue); font: 700 .72rem var(--font-geist-mono); letter-spacing: .13em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+.hero h1 { margin: 18px 0 24px; font-size: clamp(3.5rem, 7vw, 6.9rem); line-height: .91; letter-spacing: -.075em; font-weight: 690; }
+.hero h1 em { color: var(--blue); font-style: normal; }
+.lead { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.65; max-width: 680px; }
+.heroSearch { margin-top: 34px; min-height: 62px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 7px 8px 7px 20px; background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 70px rgb(16 44 70 / 9%); }
+.heroSearch input { min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+.heroSearch button { border: 0; border-radius: 11px; background: var(--navy); color: white; padding: 14px 20px; cursor: pointer; font-weight: 650; }
+.trustRow { margin-top: 18px; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .82rem; }
+.locationCard { background: var(--navy); color: white; border-radius: 26px; padding: 28px; box-shadow: 0 32px 90px rgb(16 44 70 / 20%); }
+.cardHeading { display: flex; gap: 8px; align-items: center; color: var(--cyan); font: 700 .7rem var(--font-geist-mono); text-transform: uppercase; letter-spacing: .12em; }
+.locationCard h2 { margin: 20px 0 26px; font-size: 2rem; letter-spacing: -.04em; }
+.stackList { display: grid; }
+.stackList a { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; padding: 15px 0; align-items: center; border-top: 1px solid rgb(255 255 255 / 13%); }
+.stackList a span, code { font-family: var(--font-geist-mono); }
+.stackList a span { color: var(--cyan); font-size: .7rem; }
+.stackList a small { color: rgb(255 255 255 / 55%); text-transform: uppercase; font-size: .64rem; letter-spacing: .1em; }
+.textLink, .sectionHeading > a { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); margin-top: 22px; font-weight: 620; font-size: .85rem; }
+.section { padding: 88px 0; }
+.sectionHeading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
+.sectionHeading h2, .splitSection h2 { margin: 8px 0 0; font-size: clamp(2.2rem, 4vw, 4rem); letter-spacing: -.055em; }
+.sectionHeading > a { color: var(--blue); margin: 0; }
+.lawGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.lawCard { display: flex; flex-direction: column; min-height: 290px; border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 22px; transition: transform .2s, box-shadow .2s; }
+.lawCard:hover { transform: translateY(-3px); box-shadow: 0 18px 50px rgb(16 44 70 / 10%); }
+.lawCard > div { display: flex; justify-content: space-between; gap: 10px; }
+.jurisdictionLabel { color: var(--blue); font: 700 .67rem var(--font-geist-mono); text-transform: uppercase; letter-spacing: .09em; }
+.status { display: inline-flex; width: fit-content; border-radius: 999px; padding: 5px 9px; background: #e7eceb; color: var(--green); font: 700 .62rem var(--font-geist-mono); text-transform: uppercase; letter-spacing: .08em; }
+.status-blocked, .status-repealed { color: var(--red); background: #f1e3e0; }
+.status-effective-soon { color: #7b541e; background: #f2e7cf; }
+.lawCard h3 { margin: 24px 0 8px; font-size: 1.22rem; line-height: 1.3; letter-spacing: -.025em; }
+.lawCard code { color: var(--blue); font-size: .76rem; }
+.lawCard p { color: var(--muted); line-height: 1.55; font-size: .88rem; }
+.lawCard footer { margin-top: auto; display: flex; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+.emptyState { max-width: 760px; padding: 38px; border: 1px solid var(--line); background: var(--surface); border-radius: 18px; }
+.emptyState h2 { margin: 12px 0; font-size: 1.8rem; letter-spacing: -.04em; }
+.emptyState p { color: var(--muted); line-height: 1.65; }
+.button.secondary { display: inline-block; background: var(--navy); }
+.darkSection { background: var(--navy); color: white; }
+.splitSection { padding: 92px 0; display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: start; }
+.splitSection .eyebrow { color: var(--cyan); }
+.splitSection p { color: rgb(255 255 255 / 65%); line-height: 1.7; }
+.button.light { display: inline-block; margin-top: 12px; background: white; color: var(--navy); }
+.updateList { display: grid; gap: 1px; background: rgb(255 255 255 / 13%); }
+.updateList article { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 22px; background: var(--navy); }
+.updateList article p { margin: 0; color: white; }
+.updateList time { color: rgb(255 255 255 / 45%); font: .72rem var(--font-geist-mono); }
+.mutedLight { color: rgb(255 255 255 / 55%); }
+.topicGrid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.topicGrid a { display: flex; justify-content: space-between; gap: 12px; padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+.siteFooter { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 50px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; }
+.siteFooter strong { color: var(--ink); letter-spacing: .1em; }
+.siteFooter p { margin: 7px 0 0; }
+.pageHero { padding: 72px 0 40px; }
+.pageHero h1 { margin: 10px 0; font-size: clamp(2.8rem, 6vw, 5.2rem); letter-spacing: -.07em; }
+.pageHero p { max-width: 700px; color: var(--muted); line-height: 1.65; }
+.contentPanel { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 28px; }
+
+@media (max-width: 900px) {
+  .headerInner nav { display: none; }
+  .headerSearch { margin-left: auto; }
+  .hero { grid-template-columns: 1fr; gap: 45px; padding-top: 70px; }
+  .lawGrid { grid-template-columns: 1fr 1fr; }
+  .splitSection { grid-template-columns: 1fr; gap: 50px; }
+  .topicGrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .shell { width: min(100% - 24px, 1180px); }
+  .hero h1 { font-size: 3.4rem; }
+  .heroSearch { grid-template-columns: auto 1fr; }
+  .heroSearch button { grid-column: 1 / -1; }
+  .lawGrid, .topicGrid { grid-template-columns: 1fr; }
+  .sectionHeading, .siteFooter { align-items: start; flex-direction: column; gap: 18px; }
+  .updateList article { grid-template-columns: 1fr; }
+}

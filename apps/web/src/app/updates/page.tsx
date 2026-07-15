@@ -1,0 +1,6 @@
+import { StatusBadge } from "@/components/status-badge";
+import { EmptyState } from "@/components/empty-state";
+import { getUpdates } from "@/lib/data";
+
+export const dynamic = "force-dynamic";
+export default async function UpdatesPage() { const updates = await getUpdates(50); return <main className="shell section"><header className="pageHero"><span className="eyebrow">Verified changes only</span><h1>Legal updates</h1><p>New laws, amendments, effective dates, status changes, jurisdiction changes, and source corrections appear only after publication review.</p></header>{updates.length ? <div className="contentPanel">{updates.map((update) => <article key={String(update.id)} style={{ borderBottom: "1px solid var(--line)", padding: "20px 0" }}><StatusBadge status={String(update.event_type)} /><h2 style={{ margin: "12px 0 8px" }}>{String(update.summary)}</h2><p>{String(update.effective_from ?? "No effective date change")} · {String(update.published_at).slice(0, 10)} · severity {String(update.severity)}</p></article>)}</div> : <EmptyState title="No verified changes have been published" body="Detected changes remain in the private review queue until their legal materiality and evidence are confirmed." />}</main>; }
